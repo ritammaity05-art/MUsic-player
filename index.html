@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Audio Visualizer</title>
+    <meta name="description" content="High-performance 3D Audio Visualizer with a floating Music Player UI">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050510">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/860/860144.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Three.js Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Click to Start Overlay -->
+    <div id="start-overlay" class="overlay">
+        <h1>3D Audio Visualizer</h1>
+        <p>Experience the music.</p>
+        <div style="display: flex; gap: 20px;">
+            <button id="start-btn">Play audio.mp3 file</button>
+            <button id="mic-btn" style="background: linear-gradient(45deg, #ff0055, #ff00ff); padding: 15px 40px; font-size: 1.2rem; font-weight: 600; border: none; border-radius: 50px; color: white; cursor: pointer; box-shadow: 0 0 20px rgba(255, 0, 85, 0.4); transition: transform 0.2s;">Use Microphone 🎤</button>
+        </div>
+    </div>
+
+    <!-- Music Player UI -->
+    <div id="player-ui" class="glass-card hidden">
+        <div class="vinyl-container">
+            <div id="vinyl" class="vinyl">
+                <div class="vinyl-center"></div>
+            </div>
+        </div>
+        <div class="song-info">
+            <h2 id="song-title">Cybernetic Groove</h2>
+            <p id="artist-name">Neon Synthwave</p>
+        </div>
+        <button id="play-pause-btn" class="play-btn">
+            <!-- Play icon by default -->
+            <svg id="icon-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <!-- Pause icon hidden by default -->
+            <svg id="icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display: none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+        </button>
+    </div>
+
+    <audio id="audio-element" src="audio.mp3" crossorigin="anonymous" loop></audio>
+
+    <!-- Three.js (r128) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log("Service Worker Registered"));
+        }
+    </script>
+</body>
+</html>

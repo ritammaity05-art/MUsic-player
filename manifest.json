@@ -1,0 +1,17 @@
+{
+  "name": "3D Audio Visualizer",
+  "short_name": "Visualizer",
+  "description": "A high-performance 3D Audio Visualizer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050510",
+  "theme_color": "#ff00ff",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/860/860144.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
